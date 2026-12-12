@@ -6,11 +6,12 @@ import Form from "../../ui/Form";
 import Button from "../../ui/Button";
 import FileInput from "../../ui/FileInput";
 import Textarea from "../../ui/Textarea";
+import FormRow from "../../ui/FormRow";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createCabin } from "../../services/apiCabins";
 import toast from "react-hot-toast";
 
-const FormRow = styled.div`
+const FormRow2 = styled.div`
   display: grid;
   align-items: center;
   grid-template-columns: 24rem 1fr 1.2fr;
@@ -47,7 +48,9 @@ const Error = styled.span`
 `;
 
 function CreateCabinForm() {
-  const { register, handleSubmit, reset, getValues } = useForm();
+  const { register, handleSubmit, reset, getValues, formState } = useForm();
+  const { errors } = formState;
+  console.log(errors);
 
   const queryClient = useQueryClient();
 
@@ -71,7 +74,7 @@ function CreateCabinForm() {
 
   return (
     <Form onSubmit={handleSubmit(onSubmit, onError)}>
-      <FormRow>
+      <FormRow2>
         <Label htmlFor="name">Cabin name</Label>
         <Input
           type="text"
@@ -80,9 +83,20 @@ function CreateCabinForm() {
             required: "This field is required",
           })}
         />
-      </FormRow>
+        {errors?.name?.message && <Error>{errors.name.message}</Error>}
+      </FormRow2>
 
-      <FormRow>
+      {/* <FormRow label="Cabin name" error={errors.name.message}>
+        <Input
+          type="text"
+          id="name"
+          {...register("name", {
+            required: "This field is required",
+          })}
+        />
+      </FormRow> */}
+
+      <FormRow2>
         <Label htmlFor="maxCapacity">Maximum capacity</Label>
         <Input
           type="number"
@@ -95,9 +109,9 @@ function CreateCabinForm() {
             },
           })}
         />
-      </FormRow>
+      </FormRow2>
 
-      <FormRow>
+      <FormRow2>
         <Label htmlFor="regularPrice">Regular price</Label>
         <Input
           type="number"
@@ -110,9 +124,9 @@ function CreateCabinForm() {
             },
           })}
         />
-      </FormRow>
+      </FormRow2>
 
-      <FormRow>
+      <FormRow2>
         <Label htmlFor="discount">Discount</Label>
         <Input
           type="number"
@@ -125,9 +139,9 @@ function CreateCabinForm() {
               "Discount should be less than regular price",
           })}
         />
-      </FormRow>
+      </FormRow2>
 
-      <FormRow>
+      <FormRow2>
         <Label htmlFor="description">Description for website</Label>
         <Textarea
           type="number"
@@ -137,20 +151,20 @@ function CreateCabinForm() {
             required: "This field is required",
           })}
         />
-      </FormRow>
+      </FormRow2>
 
-      <FormRow>
+      <FormRow2>
         <Label htmlFor="image">Cabin photo</Label>
         <FileInput id="image" accept="image/*" />
-      </FormRow>
+      </FormRow2>
 
-      <FormRow>
+      <FormRow2>
         {/* type is an HTML attribute! */}
         <Button variation="secondary" type="reset">
           Cancel
         </Button>
         <Button disabled={isCreating}>Add cabin</Button>
-      </FormRow>
+      </FormRow2>
     </Form>
   );
 }
